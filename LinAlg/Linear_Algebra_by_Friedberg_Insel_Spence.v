@@ -76,7 +76,9 @@ Definition VS2 : forall x y z : V, x +' y +' z =' x +' (y +' z) in _.
 
 Definition VS3 :
   exists zerovector : V, (forall x : V, x +' zerovector =' x in _).
-  exists (zero V); auto with algebra.
+  exists (zero V).
+  (* [rocq-dev] [auto with algebra] no longer finds [MONOID_unit_r] here. *)
+  intro; apply MONOID_unit_r.
   Qed.
 
 (* Now any vectorspace V is a group, and in groups, inverses are always defined. *)
@@ -85,7 +87,9 @@ Definition VS3 :
 (* groups are (almost) always commutative. Nonetheless: *)
 
 Definition VS4 : forall x : V, exists y : V, x +' y =' (zero V) in _.
-  intro; exists (min x); auto with algebra.
+  intro; exists (min x).
+  (* [rocq-dev] [auto with algebra] no longer finds [GROUP_inverse_r] here. *)
+  apply GROUP_inverse_r.
   Qed.
 
 (* For rings, we introduced the shorthand "one" for Loic Pottier's (ring_unit ?) *)

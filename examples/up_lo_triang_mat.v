@@ -19,6 +19,8 @@ Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export vecspace_Mmn.
 Require Export subspaces.
+(* [rocq-dev] for the [Arith] names the stdlib no longer exports. *)
+Require Export rocq_compat.
  
 (** - Upper, lower and diagonal matrices. Note that whereas the triangular matrices may
  be generally $m\times n$, diagonal matrices must be $n\times n$. *)

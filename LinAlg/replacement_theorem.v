@@ -141,6 +141,10 @@ inversion_clear X0.
 exists x1.
 apply Trans with (sum (mult_by_scalars x (Seqtl ys ++ Map_embed xs)));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [H12] under the [sum]. *)
+apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+ [ apply H12 | apply Refl ].
 
 inversion_clear H11.
 rename x into As.
@@ -209,6 +213,9 @@ intro.
 assert (one =' (zero F) in _).
 apply min_inj.
 apply Trans with (zero F); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal,
+   which is just [GROUP_unit_inverse]. *)
+apply Sym; apply GROUP_unit_inverse.
 generalize H18.
 elim F.
 intros Fr Fd; elim Fd.
@@ -364,6 +371,9 @@ apply
                   (omit
                      (mult_by_scalars ((min one);; asbs) (head ys;; ys'xs))
                      i_AsBs))); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [MODULE_unit_l] under the [min] and the scalar multiplication. *)
+apply MODULE_comp; [ apply Refl | apply GROUP_comp; apply Sym; apply MODULE_unit_l ].
 apply
  Trans
   with
@@ -372,6 +382,9 @@ apply
         mX sum
              (omit (mult_by_scalars ((min one);; asbs) (head ys;; ys'xs))
                 i_AsBs)); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [Mince_minus1] under the scalar multiplication. *)
+apply MODULE_comp; [ apply Refl | apply Sym; apply Mince_minus1 ].
 apply
  Trans
   with
@@ -380,6 +393,9 @@ apply
           (mult_by_scalars (const_seq _ (min one))
              (omit (mult_by_scalars ((min one);; asbs) (head ys;; ys'xs))
                 i_AsBs))); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [MODULE_sum_mult_dist_l] under the scalar multiplication. *)
+apply MODULE_comp; [ apply Refl | apply MODULE_sum_mult_dist_l ].
 apply
  Trans
   with
@@ -399,6 +415,11 @@ apply
              (mult_by_scalars (omit ((min one);; asbs) i_AsBs)
                 (omit (head ys;; ys'xs) i_AsBs))))).
 apply sum_comp; auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges what [sum_comp] leaves
+   behind; it is [omit_mult_by_scalars] under two [mult_by_scalars]. *)
+apply mult_by_scalars_comp;
+ [ apply Refl
+ | apply mult_by_scalars_comp; [ apply Refl | apply omit_mult_by_scalars ] ].
 apply sum_comp.
 unfold asbs', ysxs' in |- *.
 apply
@@ -586,6 +607,9 @@ auto.
 
 apply in_part_comp_r with (span_ind (seq_set ysxs'):part_set _);
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the second
+   [in_part_comp_r] side goal, which is [span_is_span_ind]. *)
+2: (apply Sym; apply span_is_span_ind).
 apply in_part_included with (seq_set ysxs').
 2: apply included_comp with (seq_set ysxs') (span (seq_set ysxs'):part_set _);
     auto with algebra.
@@ -624,7 +648,9 @@ simpl in |- *.
 rewrite H16.
 simpl in |- *.
 transitivity (S m + (n - S m)); auto with arith.
-apply plus_Snm_nSm.
+(* [rocq-dev] redundant: the [auto with arith] on the previous line now closes
+   both halves of that [transitivity].
+apply plus_Snm_nSm. *)
 unfold ysxs' in |- *.
 unfold ys'xs in |- *.
 apply Map_eq_seq_equal.
@@ -667,6 +693,9 @@ apply
  in_part_comp_r
   with (span_ind (seq_set (ys ++ omit (Map_embed xs) i_Bs)):part_set _);
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the second
+   [in_part_comp_r] side goal, which is [span_is_span_ind]. *)
+2: (apply Sym; apply span_is_span_ind).
 red in H20.
 exists (Immediately (Build_subtype H20)).
 simpl in |- *.

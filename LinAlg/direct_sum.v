@@ -116,11 +116,20 @@ intro.
 assert (x i j +' x i j =' x j i +' (min x j i) in _); auto with algebra.
 assert (x i j +' x i j =' (zero F) in _).
 apply Trans with (x j i +' (min x j i)); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal,
+   which is just [GROUP_inverse_r]. *)
+apply GROUP_inverse_r.
 assert (one rX x i j +' one rX x i j =' (zero F) in _).
 apply Trans with (x i j +' x i j); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [RING_unit_l] under both sides of the [+']. *)
+apply SGROUP_comp; apply RING_unit_l.
 assert ((one +' one) rX x i j =' (one +' one) rX (zero F) in _).
 apply Trans with (one rX x i j +' one rX x i j); auto with algebra.
 apply Trans with (zero F); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal,
+   which is just [RING_absorbant_r]. *)
+apply Sym; apply RING_absorbant_r.
 apply FIELD_reg_left with ((one:F) +' (one:F)); auto with algebra.
 
 unfold antisym_subspace in H2.

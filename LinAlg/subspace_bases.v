@@ -22,12 +22,18 @@ Require Export subspace_dim.
 
 Lemma generates_inject_subsets :
  forall (F : field) (V : vectorspace F) (W : subspace V) (S X : part_set W),
- generates S X -> generates (inject_subsets S) (inject_subsets X).
+ (* [rocq-dev] the [submodule >-> sgroup] coercion path is ambiguous; say
+    explicitly that [W] is used as a vectorspace here. *)
+ generates (V:=W:VECSP F) S X ->
+ generates (inject_subsets S) (inject_subsets X).
 intros.
 red in |- *; red in H.
 apply Trans with (span_ind (inject_subsets S):part_set V); auto with algebra.
-assert (X =' span_ind S in part_set W).
-apply Trans with (span S:part_set W); auto with algebra.
+assert (X =' span_ind (V:=W:VECSP F) S in part_set W).
+apply Trans with (span (V:=W:VECSP F) S:part_set W); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the second [Trans]
+   side goal, which is [span_is_span_ind]. *)
+apply (span_is_span_ind (V:=W:VECSP F)).
 split; intros.
 simpl in H1.
 inversion_clear H1.
@@ -174,14 +180,18 @@ inversion_clear is_basis_prf; inversion_clear is_basis_prf0.
 assert (generates (inject_subsets b1) W1).
 apply generates_comp with (inject_subsets b1) (inject_subsets (full W1));
  auto with algebra.
-apply (inject_subsets_full_inv W1).
+(* [rocq-dev] redundant: the [auto with algebra] above now also closes the
+   [inject_subsets (full W1) =' W1] side goal.
+apply (inject_subsets_full_inv W1). *)
 apply generates_inject_subsets.
 auto.
 
 assert (generates (inject_subsets b2) W2).
 apply generates_comp with (inject_subsets b2) (inject_subsets (full W2));
  auto with algebra.
-apply (inject_subsets_full_inv W2).
+(* [rocq-dev] redundant: the [auto with algebra] above now also closes the
+   [inject_subsets (full W2) =' W2] side goal.
+apply (inject_subsets_full_inv W2). *)
 apply generates_inject_subsets.
 auto.
 

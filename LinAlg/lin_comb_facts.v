@@ -109,6 +109,9 @@ apply Trans with (sum (mult_by_scalars (modify_seq a i (zero F)) v)).
 2: apply sum_comp; auto with algebra.
 apply Trans with (sum (modify_seq (mult_by_scalars a v) i ((zero F) mX v i))).
 2: apply sum_comp; auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges what [sum_comp] leaves
+   behind; it is exactly [mult_by_scalars_modify_seq]. *)
+2: (apply Sym; apply mult_by_scalars_modify_seq).
 
 apply
  Trans

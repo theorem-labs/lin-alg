@@ -87,7 +87,11 @@ simpl in |- *.
 auto with algebra.
 intros.
 apply Trans with (r mX sum (hdtl a)); auto with algebra; unfold hdtl in |- *.
+(* [rocq-dev] name the [a =' hdtl a] side goal. *)
+apply MODULE_comp; [ apply Refl | apply sum_comp; auto with algebra ].
 apply Trans with (r mX (head a +' sum (Seqtl a))); auto with algebra.
+(* [rocq-dev] and the [sum_cons] side goal under the [mX]. *)
+apply MODULE_comp; [ apply Refl | apply sum_cons ].
 apply Trans with (r mX head a +' r mX sum (Seqtl a)); auto with algebra.
 apply
  Trans
@@ -118,6 +122,13 @@ apply
     (head (mult_by_scalars (const_seq (S n0) r) a) +'
      sum (Seqtl (mult_by_scalars (const_seq (S n0) r) a))); 
  auto with algebra.
+(* [rocq-dev] [mult_by_scalars] commutes with [Seqtl]; [auto] no longer
+   finds it under the [sum]. *)
+apply SGROUP_comp;
+ [ apply Refl
+ | apply sum_comp; unfold mult_by_scalars in |- *; apply pointwise_Seqtl ].
+(* [rocq-dev] final [sum_cons] side goal. *)
+apply Sym; apply sum_cons.
 Qed.
 
 Hint Resolve RING_sum_mult_dist_l MODULE_sum_mult_dist_l: algebra.

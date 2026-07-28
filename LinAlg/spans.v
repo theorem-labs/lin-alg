@@ -70,6 +70,12 @@ apply
 apply
  Trans with (sum (mult_by_scalars (x3 ++ x2) (Map_embed x5 ++ Map_embed x4)));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges either half of this
+   [Trans]: they are [mult_by_scalars_concat] and [Map_embed_concat] under
+   the [sum]. *)
+2: (apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+     [ apply Refl | apply Sym; apply Map_embed_concat ]).
+apply sum_comp; apply Sym; apply mult_by_scalars_concat.
 intros.
 red in |- *; red in H.
 simpl in |- *; simpl in H.
@@ -84,6 +90,9 @@ apply
     (sum
        (mult_by_scalars (const_seq x0 c) (mult_by_scalars x1 (Map_embed x2))));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the second [Trans] side
+   goal; it is [pointwise_module_assoc] under the [sum]. *)
+2: (apply sum_comp; apply pointwise_module_assoc).
 apply Trans with (c mX sum (mult_by_scalars x1 (Map_embed x2)));
  auto with algebra.
 Defined.
@@ -321,6 +330,9 @@ apply
     (sum
        (mult_by_scalars (const_seq x0 c) (mult_by_scalars x1 (Map_embed x2))));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the second [Trans] side
+   goal; it is [pointwise_module_assoc] under the [sum]. *)
+apply sum_comp; apply pointwise_module_assoc.
 Qed.
 
 Lemma span_is_span_ind :

@@ -27,10 +27,15 @@ vectorspace V has itself a finite dimension < dim(V) *)
 
 Fixpoint span_ind_uninject (F : field) (V : vectorspace F) 
  (W : subspace V) (X : part_set W) (x : span_ind_formal (inject_subsets X))
- {struct x} : span_ind_formal X :=
+ (* [rocq-dev] the [submodule >-> sgroup] coercion path is ambiguous, so the
+    result type must say through which vectorspace [X] is a [part_set]; without
+    the ascription the elaborator picks the [submodule_subgroup] path and fails
+    to unify it with the [module_carrier] one.  Same idiom as in
+    [LinAlg/lin_dependence.v]. *)
+ {struct x} : span_ind_formal (V:=W:VECSP F) X :=
   match x with
   | Zerovector => Zerovector _
-  | Immediately c => Immediately (S:=X) (uninject_subsetsify c)
+  | Immediately c => Immediately (V:=W:VECSP F) (S:=X) (uninject_subsetsify c)
   | Plusvector x1 x2 =>
       Plusvector (span_ind_uninject x1) (span_ind_uninject x2)
   | Multvector f x1 => Multvector f (span_ind_uninject x1)
@@ -359,7 +364,10 @@ Variable V : findimvecsp F.
 
 Variable W : subspace V.
 
-Let H : lin_indep (seq_set (empty_seq W)) /\ distinct (empty_seq W).
+(* [rocq-dev] the [submodule >-> sgroup] coercion path is ambiguous; say
+   explicitly that [W] is used here as a vectorspace. *)
+Let H :
+  lin_indep (V:=W:VECSP F) (seq_set (empty_seq W)) /\ distinct (empty_seq W).
 split; try apply lin_indep_comp with (empty W); auto with algebra.
 apply empty_lin_indep.
 intro.
@@ -464,20 +472,23 @@ assert
   | existT i (existT w H) =>
       i < n -> span (seq_set w) =' full W in part_set W
   end).
+(* [rocq-dev] [clear n] now really removes the section-local [Let n], so the
+   induction variable and its hypothesis are named [n]/[IHn] here, not
+   [n0]/[IHn0]. *)
 clear n; induction n.
 intro.
 inversion_clear H3.
 
 simpl in |- *.
-set (re := rep_ext n0 H) in *.
+set (re := rep_ext n H) in *.
 change
   match match re with
         | existT i (existT w H') => try_extend H'
         end with
   | existT i' (existT w' _) =>
-      i' < S n0 -> span_set (seq_set w') =' full W in _
+      i' < S n -> span_set (seq_set w') =' full W in _
   end in |- *.
-generalize dependent IHn0.
+generalize dependent IHn.
 case re.
 intros x s; destruct s.
 intros.
@@ -500,9 +511,9 @@ simpl in |- *.
 auto with algebra.
 
 intro.
-assert (~ x < n0).
+assert (~ x < n).
 intro; repeat red in H8; apply H8.
-apply IHn0; auto with algebra arith.
+apply IHn; auto with algebra arith.
 apply False_ind.
 generalize dependent (H11 H8); intro p; simpl in p; generalize dependent H5.
 rewrite p; intro.

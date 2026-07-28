@@ -121,7 +121,9 @@ red in |- *.
 intro.
 simpl in |- *.
 apply Trans with ((x1 x3 +' x2 x3) mX v x3); auto with algebra.
-apply Trans with (x1 x3 mX v x3 +' x2 x3 mX v x3); auto with algebra.
+(* [rocq-dev] redundant: the [auto with algebra] on the previous line now
+   closes both halves of that [Trans].
+apply Trans with (x1 x3 mX v x3 +' x2 x3 mX v x3); auto with algebra. *)
 apply Trans with (sum (mult_by_scalars x1 v) +' sum (mult_by_scalars x2 v)).
 generalize sum_of_sums.
 intro.
@@ -189,9 +191,14 @@ inversion_clear Bb.
 generalize (lin_indep_prop Db H3 H1).
 auto.
 apply Trans with (x +' (min x)); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal,
+   which is just [GROUP_inverse_r]. *)
+2: (apply GROUP_inverse_r).
 apply
  Trans with (sum (mult_by_scalars a b) +' (min sum (mult_by_scalars a' b)));
  auto with algebra.
+(* [rocq-dev] nor this one: it is [H] and [H0] under the [+'] and the [min]. *)
+2: (apply SGROUP_comp; [ apply H | apply GROUP_comp; apply H0 ]).
 apply
  Trans
   with (sum (mult_by_scalars a b) +' (min one) mX sum (mult_by_scalars a' b)).

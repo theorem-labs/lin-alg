@@ -132,6 +132,9 @@ apply
     (sum
        (mult_by_scalars (const_seq x c) (mult_by_scalars x0 (Map_embed x2))));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the second [Trans] side
+   goal; it is [pointwise_module_assoc] under the [sum]. *)
+apply sum_comp; apply pointwise_module_assoc.
 Qed.
 
 Lemma span_preserves_inclusion :
@@ -162,8 +165,13 @@ apply included_antisym.
 apply span_smallest_subspace_containing_subset; auto with algebra.
 apply included2_union; auto with algebra.
 apply included_trans with (union (span S) (span S')); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the second
+   [included_trans] side goal, which is [set_included_in_its_span]. *)
+2: (apply set_included_in_its_span).
 apply included_trans with (span S:part_set V); auto with algebra.
 apply included_trans with (union (span S) (span S')); auto with algebra.
+(* [rocq-dev] as above. *)
+2: (apply set_included_in_its_span).
 apply included_trans with (span S':part_set V); auto with algebra.
 apply span_smallest_subspace_containing_subset; auto with algebra.
 Qed.

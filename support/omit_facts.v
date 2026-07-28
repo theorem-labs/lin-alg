@@ -104,11 +104,14 @@ destruct i as [| n].
 2: inversion_clear Hi.
 2: inversion_clear H.
 apply Trans with (Seqtl (v ++ w)); auto with algebra.
-apply Trans with (Seqtl v ++ w); auto with algebra.
+(* [rocq-dev] redundant: the [auto with algebra] on the previous line now
+   closes this branch outright.
+apply Trans with (Seqtl v ++ w); auto with algebra. *)
 intros.
 destruct i as [| n0].
 apply Trans with (Seqtl (v ++ w)); auto with algebra.
-apply Trans with (Seqtl v ++ w); auto with algebra.
+(* [rocq-dev] redundant, as above.
+apply Trans with (Seqtl v ++ w); auto with algebra. *)
 apply
  Trans
   with
@@ -234,9 +237,13 @@ apply
 apply (omit_tlelt' (head v;; Seqtl v ++ w) Hi' (lt_S_n _ _ Hi') (sym_eq H1));
  auto with algebra.
 apply cast_seq_comp; auto with algebra.
-apply cons_comp; auto with algebra.
+(* [rocq-dev] redundant: [cast_seq_comp; auto with algebra] above now closes
+   this branch outright.
+apply cons_comp; auto with algebra. *)
+(* [rocq-dev] redundant: [cons_comp; auto with algebra] above now closes
+   both of its subgoals.
 apply omit_comp; auto with algebra.
-apply (Seqtl_cons_inv (head v) (Seqtl v ++ w)).
+apply (Seqtl_cons_inv (head v) (Seqtl v ++ w)). *)
 
 apply seq_equal_equal_elements; auto with algebra.
 apply
@@ -326,6 +333,8 @@ apply
       sum (omit (Seqtl s) (Build_finiteT (lt_S_n _ _ l)))));
  auto with algebra.
 apply Trans with (head s +' sum (Seqtl s)); auto with algebra.
+(* [rocq-dev] one [sum_cons] side goal of the chain above survives. *)
+apply SGROUP_comp; [ apply Refl | apply Sym; apply sum_cons ].
 Qed.
 
 Lemma seqsum_min_elt_is_omitseq :
@@ -408,6 +417,8 @@ apply
     (omit
        (pointwise (uncurry (MODULE_comp (R:=F) (Mod:=V))) (Seqtl a) (Seqtl v))
        (Build_finiteT (lt_S_n n0 (S n') l))); auto with algebra.
+(* [rocq-dev] this side goal is the induction hypothesis itself. *)
+apply Hrecn.
 change
   (uncurry (MODULE_comp (R:=F) (Mod:=V)) (couple (head a) (head v));;
    pointwise (uncurry (MODULE_comp (R:=F) (Mod:=V)))
@@ -444,7 +455,8 @@ intro x.
 case x.
 intro l.
 apply Trans with (Seqtl (Map_embed v)); auto with algebra.
-apply Trans with (Map_embed (Seqtl v)); auto with algebra.
+(* [rocq-dev] redundant: the previous line now closes this branch.
+apply Trans with (Map_embed (Seqtl v)); auto with algebra. *)
 
 intros n1 l.
 apply

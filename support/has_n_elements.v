@@ -453,7 +453,8 @@ transitivity (S d + S m).
 auto.
 symmetry  in |- *.
 transitivity (S (S d) + m); auto.
-apply plus_Snm_nSm.
+(* [rocq-dev] redundant: the [auto] on the previous line now closes this too.
+apply plus_Snm_nSm. *)
 generalize (H8 H10 H11 d H12); clear H12 H11 H10 H8; intro.
 inversion_clear H8.
 rename x0 into a; exists a.
@@ -506,7 +507,9 @@ simpl in n; assert (n = S (S d) + m).
 simpl in |- *; transitivity (S d + S m); auto.
 symmetry  in |- *.
 replace (S (S (d + m))) with (S (S d) + m); auto with arith.
-apply plus_Snm_nSm.
+(* [rocq-dev] redundant: the [auto with arith] on the previous line now
+   closes this too.
+apply plus_Snm_nSm. *)
 generalize (H8 _ H9); clear H9 H8 H7; intro.
 inversion_clear H7.
 rename x0 into a.

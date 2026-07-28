@@ -18,6 +18,10 @@
 (** - This is not used, but nice anyway: $n\times n$-matrices over $F$ form
  an algebra (over $F$) *)
 
+(* [rocq-dev] this file interleaves the proof of [Mmn_alg] with the
+   definitions it uses (the [Let]s below, now [#[local] Definition]s),
+   which is a nested proof and no longer allowed by default. *)
+Set Nested Proofs Allowed.
 Require Export Matrices. 
 From Algebra Require Export Algebra.
 

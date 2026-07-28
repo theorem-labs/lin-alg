@@ -128,7 +128,10 @@ apply sum_comp; auto with algebra.
 apply
  Trans
   with (T (head a mX head v +' sum (mult_by_scalars (Seqtl a) (Seqtl v))));
- auto with algebra.
+auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the [Trans] side
+   goal [T (sum (a0;; r)) =' T (a0 +' sum r)]; name [sum_cons]. *)
+apply Map_compatible_prf; apply sum_cons.
 destruct H.
 apply
  Trans
@@ -136,7 +139,11 @@ apply
     (T (head a mX head v) +' T (sum (mult_by_scalars (Seqtl a) (Seqtl v))));
  auto with algebra.
 apply Trans with (sum (mult_by_scalars (hdtl a) (hdtl (comp_map_map T v))));
- auto with algebra.
+auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the second [Trans]
+   side goal, which is just [hdtl]-vs-identity under the [sum]. *)
+2: (apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+     auto with algebra).
 unfold hdtl in |- *.
 apply
  Trans
@@ -153,12 +160,12 @@ apply
      sum
        (pointwise (uncurry (MODULE_comp (R:=F) (Mod:=W))) 
           (Seqtl a) (Seqtl (comp_map_map T v)))); auto with algebra.
-(* [rocq-dev] redundant: apply SGROUP_comp. *)
+apply SGROUP_comp.
 apply Trans with (head a mX T (head v)); auto with algebra.
 fold (mult_by_scalars (Seqtl a) (Seqtl (comp_map_map T v))) in |- *.
 apply Trans with (sum (mult_by_scalars (Seqtl a) (comp_map_map T (Seqtl v))));
  auto with algebra.
-(* [rocq-dev] redundant: apply sum_comp; auto with algebra. *)
+apply sum_comp; auto with algebra.
 apply toMap.
 apply mult_by_scalars_comp; auto with algebra.
 intro.

@@ -209,6 +209,9 @@ apply Sym; apply mult_const_Zero.
 apply mult_by_scalars_comp; [ apply Sym; apply basisvec0prop | apply Refl ].
 unfold mult_by_scalars in |- *.
 apply pointwise_Seqtl; auto with algebra.
+(* [rocq-dev] closes the base branch: another [sum_cons] that [auto with
+   algebra] used to find. *)
+apply Sym; apply sum_cons.
 (**)
 intros.
 apply Trans with (hdtl v (Build_finiteT Hi)).
@@ -271,12 +274,17 @@ apply
     (sgroup_law_map M (couple (head v) (head v')) +'
      sum (pointwise (sgroup_law_map M) (Seqtl v) (Seqtl v')));
  auto with algebra.
+(* [rocq-dev] [sum_cons] side goal again. *)
+apply sum_cons.
 apply
  Trans
   with
     (sgroup_law_map M (couple (head v) (head v')) +'
      sgroup_law M (sum (Seqtl v)) (sum (Seqtl v'))); 
  auto with algebra.
+(* [rocq-dev] the [sum]-of-[pointwise] side goal is exactly the induction
+   hypothesis; [auto with algebra] no longer applies it. *)
+apply SGROUP_comp; [ apply Refl | apply H ].
 apply Trans with (head v +' head v' +' (sum (Seqtl v) +' sum (Seqtl v')));
  auto with algebra.
 Qed.

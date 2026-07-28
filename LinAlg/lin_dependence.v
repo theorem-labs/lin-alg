@@ -82,7 +82,11 @@ inversion_clear H2.
 auto.
 inversion_clear H1.
 inversion_clear H2.
-apply Trans with (sum (mult_by_scalars x0 (Map_embed x1))); auto with algebra. 
+apply Trans with (sum (mult_by_scalars x0 (Map_embed x1))); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the remaining side
+   goal, which is [Map_embed_eats_Map_to_equal_subsets] under the [sum]. *)
+apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+ [ apply Refl | apply Map_embed_eats_Map_to_equal_subsets ].
 Qed.
 
 Lemma lin_indep_comp :
@@ -160,6 +164,9 @@ exact (Build_finiteT (lt_O_Sn 0)).
 exact (field_unit_non_zero F).
 simpl in |- *.
 apply Trans with ((zero V) +' (zero V)); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the [Trans] step,
+   which is just [one mX 0 = 0] under the outer sum. *)
+apply SGROUP_comp; [ apply MODULE_unit_l | apply Refl ].
 Qed.
 
 Lemma empty_lin_indep :
@@ -268,7 +275,9 @@ Qed.
 
 Lemma inject_subsets_lin_dep :
  forall (W : subspace V) (X : part_set W),
- lin_dep X <-> lin_dep (inject_subsets X).
+(* [rocq-dev] the [subspace >-> vectorspace] coercion is no longer inverted
+   by unification here, so name the vectorspace explicitly. *)
+ lin_dep (V:=W:VECSP F) X <-> lin_dep (inject_subsets X).
 split; intros.
 red in |- *; red in H.
 inversion_clear H; inversion_clear H0; inversion_clear H; inversion_clear H0;
@@ -302,13 +311,15 @@ apply Trans with (subtype_elt (head c) +' subtype_elt (sum (Seqtl c)));
 apply Trans with (head (Map_embed c) +' sum (Map_embed (Seqtl c)));
  auto with algebra.
 apply SGROUP_comp; auto with algebra.
+(* [rocq-dev] redundant: [apply SGROUP_comp; auto with algebra] above now
+   closes this branch outright.
 apply sum_comp; auto with algebra.
 apply Sym; auto with algebra.
 generalize Map_embed_Seqtl.
 intro p.
 apply (p _ _ _ (c:seq _ _)).
 apply subtype_elt_comp.
-apply Sym; auto with algebra.
+apply Sym; auto with algebra. *)
 
 red in |- *; red in H.
 inversion_clear H; inversion_clear H0; inversion_clear H; inversion_clear H0;
@@ -320,17 +331,24 @@ split; try split.
 2: auto.
 red in |- *; red in H.
 intros.
-simpl in |- *.
-generalize (H _ _ H1).
-case (x1 i); case (x1 j).
-simpl in |- *.
-unfold subtype_image_equal in |- *.
-simpl in |- *.
-auto with algebra.
+(* [rocq-dev] [case (x1 i); case (x1 j)] no longer abstracts the occurrences
+   of [x1 i] and [x1 j] in the conclusion (they sit under [comp_map_map]), so
+   the script ended up proving nothing.  Do the case analysis on plain
+   variables instead, as an injectivity lemma for [uninject_subsetsify]. *)
+assert
+ (forall z z' : inject_subsets X,
+  uninject_subsetsify z =' uninject_subsetsify z' in _ -> z =' z' in _).
+intros z z'; case z; case z'; simpl in |- *;
+ unfold subtype_image_equal in |- *; simpl in |- *; auto with algebra.
+intro q; apply (H _ _ H1); apply H3.
+simpl in |- *; simpl in q; auto with algebra.
 clear H0 H.
 simpl in |- *.
 red in |- *.
 apply Trans with (zero V); auto with algebra.
+(* [rocq-dev] the three [:Map _ W] ascriptions below became [:Map _
+   (W:VECSP F)]: bare [W] now elaborates through the [part_set] coercion
+   path, which is no longer unified with the vectorspace one. *)
 apply
  Trans
   with
@@ -341,7 +359,7 @@ apply
                 (comp_map_map
                    (Build_Map (uninject_subsetsify_comp (A:=V) (B:=W) (C:=X))
                     :Map _ _) x1)
-              :Map _ W)))).
+              :Map _ (W:VECSP F))))).
 
 simpl in |- *.
 apply SGROUP_comp; auto with algebra.
@@ -356,13 +374,13 @@ apply
                 (comp_map_map
                    (Build_Map (uninject_subsetsify_comp (A:=V) (B:=W) (C:=X))
                     :Map _ _) x1)
-              :Map _ W)))).
+              :Map _ (W:VECSP F))))).
 generalize
  (mult_by_scalars x0
     (Map_embed
        (comp_map_map
           (Build_Map (uninject_subsetsify_comp (A:=V) (B:=W) (C:=X))) x1)
-     :Map _ W)).
+     :Map _ (W:VECSP F))).
 generalize (S x).
 intros.
 apply Sym; auto with algebra.
@@ -377,21 +395,26 @@ apply Trans with (subtype_elt (head c) +' subtype_elt (sum (Seqtl c)));
 apply Trans with (head (Map_embed c) +' sum (Map_embed (Seqtl c)));
  auto with algebra.
 apply SGROUP_comp; auto with algebra.
+(* [rocq-dev] redundant: [apply SGROUP_comp; auto with algebra] above now
+   closes this branch outright.
 apply sum_comp; auto with algebra.
 apply Sym; auto with algebra.
 generalize Map_embed_Seqtl.
 intro p.
 apply (p _ _ _ (c:seq _ _)).
 apply subtype_elt_comp.
-apply Sym; auto with algebra.
+apply Sym; auto with algebra. *)
 apply sum_comp.
 simpl in |- *; red in |- *; simpl in |- *.
 intro.
 apply MODULE_comp; auto with algebra.
-unfold uninject_subsetsify in |- *.
-case (x1 x2).
-simpl in |- *.
-auto with algebra.
+(* [rocq-dev] [case (x1 x2)] no longer abstracts the occurrences of [x1 x2]
+   in the conclusion; do the case analysis on a plain variable instead. *)
+cut
+ (forall z : inject_subsets X,
+  subtype_elt (subtype_elt (uninject_subsetsify z)) =' subtype_elt z in V).
+intro p; apply p.
+intro z; case z; simpl in |- *; auto with algebra.
 Qed.
 End more.
 

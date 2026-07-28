@@ -85,3 +85,6 @@ Proof. lia. Qed.
 
 Lemma nat_total_order : forall n m : nat, n <> m -> n < m \/ m < n.
 Proof. lia. Qed.
+
+Lemma S_pred : forall n m : nat, m < n -> n = S (Init.Nat.pred n).
+Proof. lia. Qed.

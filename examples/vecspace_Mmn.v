@@ -67,8 +67,13 @@ apply (Build_monoid_on (monoid_unit:=zero_matrix F m n:Mmn_sgp)); red in |- *;
  intros; simpl in |- *; destruct x.
 intros; simpl in |- *.
 apply Trans with (Ap2 i j); auto with algebra.
+(* [rocq-dev] [auto with algebra] closes the [Ap2]-compatibility half of
+   the [Trans] but no longer the unit law itself. *)
+apply MONOID_unit_r.
 intros; simpl in |- *.
 apply Trans with (Ap2 i j); auto with algebra.
+(* [rocq-dev] as above, for the left unit. *)
+apply MONOID_unit_l.
 Defined.
 
 Section group.
@@ -160,7 +165,8 @@ destruct x.
 red in Ap2_comp_proof.
 simpl in |- *.
 apply Trans with (Ap2 i j); auto with algebra.
-apply Trans with (one rX Ap2 i j); auto with algebra.
+(* [rocq-dev] redundant: the previous line now closes the goal outright.
+apply Trans with (one rX Ap2 i j); auto with algebra. *)
 Defined.
 
 Definition Mmn : VECSP F.

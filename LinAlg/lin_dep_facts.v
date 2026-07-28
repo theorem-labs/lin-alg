@@ -81,8 +81,13 @@ apply Trans with (one mX v i); auto with algebra.
 apply Trans with ((field_inverse (a i) rX a i) mX v i).
 apply MODULE_comp; auto with algebra.
 apply Sym.
-auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this; name
+   [FIELD_inverse_l]. *)
+apply FIELD_inverse_l; auto with algebra.
 apply Trans with ((field_inverse (a i) rX a i) mX expr); auto with algebra.
+(* [rocq-dev] as above: the [Trans] side goal is [FIELD_inverse_l] under the
+   scalar multiplication. *)
+2: (apply MODULE_comp; [ apply FIELD_inverse_l; auto with algebra | apply Refl ]).
 apply Trans with (field_inverse (a i) mX a i mX expr); auto with algebra.
 apply Trans with (field_inverse (a i) mX a i mX v i); auto with algebra.
 Qed.
@@ -145,6 +150,10 @@ apply Map_embed_reflects_distinct; auto with algebra.
 split.
 auto.
 apply Trans with (sum (mult_by_scalars a (Map_embed x'))); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [H3] under the [sum]. *)
+apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+ [ apply Refl | apply H3 ].
 assert (exists i : fin (S n), ~ in_part (Map_embed x' i) s).
 apply NNPP.
 red in |- *; red in H1.
@@ -226,6 +235,9 @@ apply
           (mult_by_scalars (omit a i) (omit (Map_embed x') i)))).
 
 2: apply sum_comp; auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges what [sum_comp] leaves
+   behind; it is exactly [pointwise_module_assoc]. *)
+2: (apply pointwise_module_assoc).
 apply
  Trans
   with
@@ -237,8 +249,12 @@ apply
  Trans
   with
     ((min field_inverse (a i))
-     mX sum (omit (mult_by_scalars a (Map_embed x')) i)); 
+     mX sum (omit (mult_by_scalars a (Map_embed x')) i));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [omit_mult_by_scalars] under the [sum] and the scalar multiplication. *)
+apply MODULE_comp;
+ [ apply Refl | apply sum_comp; apply Sym; apply omit_mult_by_scalars ].
 assert (exists y : seq n s, Map_embed y =' omit (Map_embed x') i in _).
 unfold seq in |- *.
 apply seq_castable; auto with algebra.
@@ -259,6 +275,10 @@ apply
              (const_seq n (min field_inverse (a i))) 
              (omit a i)) (omit (Map_embed x') i))); 
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [H11] under the [sum]. *)
+apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+ [ apply Refl | apply Sym; apply H11 ].
 simpl in |- *.
 red in |- *.
 exists n.
@@ -282,6 +302,9 @@ assert
  (sum (mult_by_scalars (omit a i) (omit (Map_embed x') i)) =' (zero V) in _).
 apply Trans with (sum (omit (mult_by_scalars a (Map_embed x')) i));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [omit_mult_by_scalars] under the [sum]. *)
+apply sum_comp; apply Sym; apply omit_mult_by_scalars.
 apply Trans with (sum (mult_by_scalars a (Map_embed x'))); auto with algebra.
 apply Sym.
 apply sum_omit_zeros; auto with algebra.
@@ -319,6 +342,10 @@ elim H3; intros.
 assert (sum (mult_by_scalars (omit a i) (Map_embed x0)) =' (zero V) in _).
 apply Trans with (sum (mult_by_scalars (omit a i) (omit (Map_embed x') i)));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [H4] under the [sum]. *)
+apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+ [ apply Refl | apply H4 ].
 red in H.
 red in H.
 apply H; auto with algebra.
@@ -347,7 +374,9 @@ intro p.
 case (p _ _ a _ _ H).
 intros.
 apply Trans with (omit a i x); auto with algebra.
-apply Trans with (const_seq (S n0) (zero F) x); auto with algebra.
+(* [rocq-dev] redundant: the [auto with algebra] on the previous line now
+   closes both halves of that [Trans].
+apply Trans with (const_seq (S n0) (zero F) x); auto with algebra. *)
 (* My gods that was painful *)
 
 (* Now the other direction *)
@@ -372,6 +401,10 @@ apply in_part_union_l; auto with algebra.
 elim H2; clear H2; intros.
 assert (x =' sum (mult_by_scalars x1 (Map_embed x3)) in _).
 apply Trans with (sum (mult_by_scalars x1 (Map_embed x2))); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal;
+   it is [H2] under the [sum]. *)
+apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+ [ apply Refl | apply Sym; apply H2 ].
 assert (exists x' : Sx, Sx x' =' x in _).
 simpl in |- *.
 assert (in_part x Sx).
@@ -475,6 +508,10 @@ intro.
 absurd (one =' (zero F) in _); auto with algebra.
 apply Trans with (min (zero F)); auto with algebra.
 apply Trans with ((min (min one)):F); auto with algebra.
+(* [rocq-dev] neither half of this [Trans] is discharged by [auto with algebra]
+   any more: [GROUP_inverse_inverse] and [H7] under the [min]. *)
+2: (apply GROUP_comp; apply H7).
+apply Sym; apply GROUP_inverse_inverse.
 auto.
 Qed.
 

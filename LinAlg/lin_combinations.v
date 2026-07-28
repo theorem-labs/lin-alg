@@ -45,6 +45,10 @@ exists x1.
 inversion_clear H1.
 exists (Map_to_equal_subsets H x2).
 apply Trans with (sum (mult_by_scalars x1 (Map_embed x2))); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the remaining side
+   goal, which is [Map_embed_eats_Map_to_equal_subsets] under the [sum]. *)
+apply sum_comp; apply toMap; apply mult_by_scalars_comp;
+ [ apply Refl | apply Sym; apply Map_embed_eats_Map_to_equal_subsets ].
 red in |- *.
 red in H2.
 inversion H2.
@@ -138,6 +142,9 @@ apply
        (omit
           (mult_by_scalars (modify_seq x0 x2 (x0 x2 +' x0 x3)) (Map_embed x1))
           x3)); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the first [Trans]
+   side goal; it is exactly [omit_mult_by_scalars] under the [sum]. *)
+2: (apply sum_comp; apply omit_mult_by_scalars).
 apply
  Trans
   with
@@ -156,6 +163,11 @@ apply
        (modify_seq (mult_by_scalars x0 (Map_embed x1)) x2
           ((x0 x2 +' x0 x3) mX Map_embed x1 x2)) +'
      (min x0 x3 mX Map_embed x1 x3)); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side
+   goal either; it is [mult_by_scalars_modify_seq] under the [sum]. *)
+2: (apply SGROUP_comp;
+     [ apply Sym; apply sum_comp; apply mult_by_scalars_modify_seq
+     | apply Refl ]).
 
 apply
  Trans
@@ -332,6 +344,9 @@ apply
   with
     (sum (modify_seq (mult_by_scalars x4 b) x3 ((x4 x3 +' head x1) mX b x3)));
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the [Trans] step,
+   which is [mult_by_scalars_modify_seq] under the [sum]. *)
+2: (apply Sym; apply sum_comp; apply mult_by_scalars_modify_seq).
 apply
  Trans
   with
@@ -371,11 +386,18 @@ apply
 apply
  Trans with (x +' (min head x1 mX subtype_elt (head x2)) +' head x1 mX b x3);
  auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the [Trans] step,
+   which is just the left unit law under the outer [+']. *)
+2: (apply SGROUP_comp; [ apply Refl | apply Sym; apply MONOID_unit_l ]).
 apply
  Trans
   with
     (x +' (min head x1 mX subtype_elt (head x2)) +'
      head x1 mX subtype_elt (head x2)); auto with algebra.
+(* [rocq-dev] [auto with algebra] no longer discharges the [Trans] step;
+   it is [H2] under the scalar multiplication. *)
+2: (apply SGROUP_comp;
+     [ apply Refl | apply MODULE_comp; [ apply Refl | apply H2 ] ]).
 apply
  Trans
   with
@@ -383,6 +405,10 @@ apply
      ((min head x1 mX subtype_elt (head x2)) +'
       head x1 mX subtype_elt (head x2))); auto with algebra.
 apply Trans with (x +' (zero V)); auto with algebra.
+(* [rocq-dev] neither half of the final [Trans] is discharged by [auto
+   with algebra] any more: the right unit law and [GROUP_inverse_l]. *)
+2: (apply SGROUP_comp; [ apply Refl | apply Sym; apply GROUP_inverse_l ]).
+apply Sym; apply MONOID_unit_r.
 Qed.
 
 
