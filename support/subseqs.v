@@ -18,6 +18,7 @@
 Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export conshdtl.
+Require Export rocq_compat.
 
 (** - subsequences, inductively defined *)
 Section defs.

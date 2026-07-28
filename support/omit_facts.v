@@ -20,6 +20,7 @@ Unset Strict Implicit.
 Require Export seq_equality_facts.
 Require Export sums.
 Require Export mult_by_scalars.
+Require Export rocq_compat.
 
 Lemma omit_head_is_seqtl :
  forall (n : Nat) (M : Setoid) (s : seq n M) (H0 : 0 < n),

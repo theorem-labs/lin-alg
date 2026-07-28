@@ -24,7 +24,7 @@ Require Export seq_set.
  Now the original sequence a "is" also a sequence of elements of this new Setoid 
  This "new" sequence (ie. the old one in a new guise) is (seq_set_seq a) *)
 
-Let seq_set_fun :
+#[local] Definition seq_set_fun :
   forall (A : Setoid) (n : Nat) (v : seq n A), fin n -> (seq_set v:Type).
 intros.
 apply (Build_subtype (P:=seq_set v:Predicate _) (subtype_elt:=v X)).

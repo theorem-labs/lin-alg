@@ -21,6 +21,7 @@ Require Export seq_equality.
 Require Export concat_facts.
 Require Export omit.
 Require Export Classical_Prop.
+Require Export rocq_compat.
 
 (** - Some useful lemmas concerning seq_equal *)
 

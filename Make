@@ -1,5 +1,7 @@
 -R . LinAlg
 
+support/rocq_compat.v
+
 first_page.v
 
 support/equal_syntax.v

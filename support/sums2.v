@@ -22,6 +22,7 @@ Require Export sums.
 Require Export omit.
 Require Export modify_seq.
 Require Export const.
+Require Export rocq_compat.
 
 Lemma sum_omit_zeros :
  forall (M : monoid) (n : Nat) (v : seq n M) (i : fin n),
@@ -90,6 +91,9 @@ destruct index as [| n1].
 apply Trans with (sum (a;; Seqtl v)); auto with algebra.
 apply Trans with (sum (hdtl v) +' (min head v) +' a).
 apply Trans with (a +' sum (Seqtl v)); auto with algebra.
+(* [rocq-dev] the trailing [auto with algebra] no longer discharges the
+   [sum (a;; Seqtl v) =' a +' sum (Seqtl v)] side goal, so name the hint. *)
+apply sum_cons.
 apply Trans with (sum (Seqtl v) +' a); auto with algebra.
 apply SGROUP_comp; auto with algebra.
 unfold hdtl in |- *.
@@ -111,6 +115,8 @@ apply
     (head (modify_seq v (Build_finiteT in_range_prf) a) +'
      sum (Seqtl (modify_seq v (Build_finiteT in_range_prf) a)));
  auto with algebra.
+(* [rocq-dev] as above: the [sum_cons] side goal needs naming. *)
+apply sum_cons.
 apply
  Trans
   with (head v +' sum (Seqtl (modify_seq v (Build_finiteT in_range_prf) a)));
@@ -169,7 +175,9 @@ red in |- *; red in H0.
 simpl in |- *; simpl in H0.
 intro.
 destruct x.
-auto with algebra.
+(* [rocq-dev] [auto] no longer sees through the unfolded setoid equality in
+   [H0]; apply it directly. *)
+apply H0.
 Qed.
 
 Hint Resolve sum_omit_zeros sum_modify sum_of_zeros: algebra.

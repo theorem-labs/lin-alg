@@ -20,6 +20,7 @@ Unset Strict Implicit.
 Require Export arb_intersections.
 Require Export conshdtl.
 From Algebra Require Export Inter.
+Require Export rocq_compat.
 
 (** - A nice lemma relating indexed intersections with binary ones.
    Remember that 'indexed_intersection' takes a map from some setoid I to

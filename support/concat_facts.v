@@ -19,6 +19,7 @@ Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export concat.
 Require Export empty.
+Require Export rocq_compat.
 
 Section MAIN.
 Variable A : Setoid.
@@ -97,7 +98,7 @@ generalize (lt_O_Sn c); intro Hk'.
 apply (Pred_compatible_prf (p:=P)) with (v (Build_finiteT Hk'));
  auto with algebra.
 simpl in |- *.
-apply Ap_comp; auto with algebra.
+(* [rocq-dev] redundant after coercion/auto drift: *) (* apply Ap_comp; auto with algebra. *)
 generalize (lt_S_n _ _ Hk0); intro Hk0'.
 fold (c + m) in Hk0'.
 apply (Pred_compatible_prf (p:=P)) with ((Seqtl v ++ w) (Build_finiteT Hk0')).

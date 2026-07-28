@@ -415,7 +415,7 @@ apply
  (Build_Map
     (Ap:=fun j : fin n =>
          match j with
-         | Build_finiteT j' _ => Kronecker one (zero F) i j'
+         | @Build_finiteT _ j' _ => Kronecker one (zero F) i j'
          end)).
 red in |- *.
 intros x y.

@@ -20,6 +20,7 @@ Unset Strict Implicit.
 Require Export const.
 Require Export pointwise.
 Require Export distinct.
+Require Export rocq_compat.
 
 (** - Restriction of a sequence to its prefixes... not used anywhere any more *)
 
@@ -33,7 +34,7 @@ apply
     (Ap:=fun mM : fin M =>
          f
            match mM with
-           | Build_finiteT m ltmM =>
+           | @Build_finiteT _ m ltmM =>
                Build_finiteT (lt_le_trans _ _ _ ltmM leMN)
            end)).
 red in |- *.

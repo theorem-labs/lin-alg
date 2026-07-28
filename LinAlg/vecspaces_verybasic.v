@@ -118,6 +118,7 @@ apply Trans with (one mX v); auto with algebra.
 apply Trans with ((field_inverse f rX f) mX v).
 apply MODULE_comp; auto with algebra.
 apply Sym; auto with algebra.
+apply FIELD_inverse_l; auto with algebra.
 apply Trans with (field_inverse f mX f mX v); auto with algebra.
 apply Trans with (field_inverse f mX (zero V)); auto with algebra.
 Qed.

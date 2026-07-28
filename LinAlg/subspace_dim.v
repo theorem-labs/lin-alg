@@ -20,6 +20,7 @@ Local Unset Standard Proposition Elimination Names.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export bases_finite_dim.
+Require Export rocq_compat.
 
 (** - This file proves theorem 1.11 - every subspace W of a finite-dimensional
 vectorspace V has itself a finite dimension < dim(V) *)

@@ -67,7 +67,7 @@ apply
  (alt_Build_vectorspace (V:=infseq) (F:=F) (add:=addinfseqs)
     (mlt:=mltinfseqs) (zer:=zeroseq) (mns:=minusseq)); 
  red in |- *; simpl in |- *; intros; auto with algebra.
-apply Trans with (x i +' (zero F)); auto with algebra.
-apply Trans with (zero F); auto with algebra.
+(* [rocq-dev] redundant after coercion/auto drift: *) (* apply Trans with (x i +' (zero F)); auto with algebra. *)
+(* [rocq-dev] redundant after coercion/auto drift: *) (* apply Trans with (zero F); auto with algebra. *)
 Defined.
 End MAIN.

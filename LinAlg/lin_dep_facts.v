@@ -22,6 +22,7 @@ Require Export lin_comb_facts.
 Require Export subseqs.
 Require Export seq_set_facts.
 Require Export distinct_facts.
+Require Export rocq_compat.
 
 (** - If $a_i\neq0$ and $\sum_ka_kv_k=0$, then $v_i=-a_i^{-1}\sum_{k\neq i}a_kv_k$ *)
 

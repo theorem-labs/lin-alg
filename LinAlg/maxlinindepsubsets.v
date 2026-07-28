@@ -24,6 +24,7 @@ Unset Strict Implicit.
  guess... *)
 Require Export bases.
 Require Export lin_dep_facts.
+Require Export rocq_compat.
 
 Section defs.
 Variable X : Setoid.

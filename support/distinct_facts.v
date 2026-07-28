@@ -20,6 +20,7 @@ Unset Strict Implicit.
 Require Export omit_facts.
 Require Export seq_set_seq.
 Require Export distinct.
+Require Export rocq_compat.
 
 Lemma distinct_cons :
  forall (A : Setoid) (n : Nat) (v : seq n A),

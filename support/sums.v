@@ -102,11 +102,11 @@ apply Trans with (subtype_elt (head c) +' subtype_elt (sum (Seqtl c)));
 apply Trans with (head (Map_embed c) +' sum (Map_embed (Seqtl c)));
  auto with algebra.
 apply SGROUP_comp; auto with algebra.
-apply sum_comp; auto with algebra.
-apply Sym; auto with algebra.
-generalize Map_embed_Seqtl.
-intro p.
-apply (p _ _ _ (c:seq _ _)).
-apply subtype_elt_comp.
-apply Sym; auto with algebra.
+(* [rocq-dev] now redundant: the preceding tactic closes all goals *) (* apply sum_comp; auto with algebra. *)
+(* [rocq-dev] now redundant: the preceding tactic closes all goals *) (* apply Sym; auto with algebra. *)
+(* [rocq-dev] now redundant: the preceding tactic closes all goals *) (* generalize Map_embed_Seqtl. *)
+(* [rocq-dev] now redundant: the preceding tactic closes all goals *) (* intro p. *)
+(* [rocq-dev] now redundant: the preceding tactic closes all goals *) (* apply (p _ _ _ (c:seq _ _)). *)
+(* [rocq-dev] now redundant: the preceding tactic closes all goals *) (* apply subtype_elt_comp. *)
+(* [rocq-dev] now redundant: the preceding tactic closes all goals *) (* apply Sym; auto with algebra. *)
 Qed.

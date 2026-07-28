@@ -18,6 +18,7 @@
 Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export omit_facts.
+Require Export rocq_compat.
 
 (** - Some stuff I thought would be useful some day but wasn't *)
 
@@ -135,7 +136,7 @@ Qed.
 
 Definition next (n : nat) (i : fin n) : fin (S n) :=
   match i with
-  | Build_finiteT ni Hi => Build_finiteT (lt_n_S _ _ Hi)
+  | @Build_finiteT _ ni Hi => Build_finiteT (lt_n_S _ _ Hi)
   end.
 Definition prev :
   forall (n : nat) (i : fin (S n)),

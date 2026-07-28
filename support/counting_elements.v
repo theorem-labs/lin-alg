@@ -22,6 +22,7 @@ From Algebra Require Export Singleton.
 Require Export has_n_elements.
 From Algebra Require Export Union.
 Require Export const.
+Require Export rocq_compat.
 (** - Once we have has_n_elements, it would seem to be easy to define
  has_at_least_n_elements and has_at_most_n_elements. But one has to take a little
  care. We could not just say, e.g. [

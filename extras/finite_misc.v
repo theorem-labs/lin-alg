@@ -19,6 +19,7 @@ Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export empty.
 Require Export conshdtl.
+Require Export rocq_compat.
 
 (** - Like before_after, a file with stuff I thought I could use some day but didn't: *)
 
@@ -93,7 +94,7 @@ apply
  (Build_Map
     (Ap:=fun finelt : fin (S n0) =>
          match finelt return (fin (S n0)) with
-         | Build_finiteT x x0 =>
+         | @Build_finiteT _ x x0 =>
              match x as x1 return (x1 < S n0 -> fin (S n0)) with
              | O => fun _ : 0 < S n0 => Build_finiteT (lt_n_Sn n0)
              | S m =>

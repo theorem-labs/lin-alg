@@ -21,6 +21,7 @@ Require Export concat_facts.
 From Algebra Require Export Union.
 From Algebra Require Export Singleton.
 Require Export Classical_Prop.
+Require Export rocq_compat.
 
 Section MAIN.
 

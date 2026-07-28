@@ -19,6 +19,7 @@ Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export replacement_theorem.
 Require Export counting_elements.
+Require Export rocq_compat.
 
 Section MAIN.
 Variable F : field.

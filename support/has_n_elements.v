@@ -19,6 +19,7 @@ Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export cast_between_subsets.
 Require Export distinct_facts.
+Require Export rocq_compat.
 
 (** - There are n elements in a set whenever we can make a seq of n elements
  of that set, being all different, which form the full set

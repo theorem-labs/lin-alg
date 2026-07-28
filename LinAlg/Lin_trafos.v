@@ -22,8 +22,10 @@ Require Export sums.
 
 (** - Linear transformations (very initial stuff only) *)
 
-Variable F : field.
-Variable V W : vectorspace F.
+(* [rocq-dev] [Variable] outside a section is now an error; it always behaved
+   as [#[local] Parameter], so say that explicitly. *)
+#[local] Parameter F : field.
+#[local] Parameter V W : vectorspace F.
 
 Record lin_trafo_on (T : Map V W) : Type := 
   {preserve_plus : forall x y : V, T (x +' y) =' T x +' T y in _;
@@ -38,15 +40,15 @@ intro.
 destruct T.
 rename lin_trafo_map0 into T.
 destruct lin_trafo_on_def0.
+(* [rocq-dev] the old chain went through [min one mX -]; with the coercion
+   paths fixed the direct route via [0 mX v = 0] works and the old one no
+   longer lines up. *)
 simpl in |- *.
-apply Trans with (T ((zero V) +' (min (zero V)))); auto with algebra.
-apply Trans with (T (zero V) +' T (min (zero V))); auto with algebra.
-apply Trans with (T (zero V) +' (min T (zero V))); auto with algebra.
-apply SGROUP_comp; auto with algebra.
-apply Trans with (T (min one mX (zero V))); auto with algebra.
-apply Trans with (T ((min one) mX (zero V))); auto with algebra.
-apply Trans with (min one mX T (zero V)); auto with algebra.
-apply Trans with ((min one) mX T (zero V)); auto with algebra.
+apply Trans with (T ((zero F) mX (zero V))).
+apply Map_compatible_prf; apply Sym; apply Zero_times_a_vector_gives_zero.
+apply Trans with ((zero F) mX T (zero V)).
+apply preserve_mX0.
+apply Zero_times_a_vector_gives_zero.
 Qed.
 
 Hint Resolve zerovec_preserving: algebra.
@@ -71,18 +73,35 @@ constructor.
 intros.
 apply Trans with (one mX T x +' T y); auto with algebra.
 apply Trans with (T (one mX x +' y)); auto with algebra.
-intros.
-apply Trans with (c mX T x +' (zero W)); auto with algebra.
-apply Trans with (c mX T x +' T (zero V)); auto with algebra.
-apply Trans with (T (c mX x +' (zero V))); auto with algebra.
-apply SGROUP_comp; auto with algebra.
-apply Trans with (T ((min one) mX (zero V) +' (zero V))); auto with algebra.
-apply Ap_comp; auto with algebra.
-apply Trans with ((min one mX (zero V)) +' (zero V)); auto with algebra.
-apply Trans with ((min (zero V)) +' (zero V)); auto with algebra.
-apply Trans with ((min one) mX T (zero V) +' T (zero V)); auto with algebra.
-apply Trans with ((min one mX T (zero V)) +' T (zero V)); auto with algebra.
-apply Trans with ((min T (zero V)) +' T (zero V)); auto with algebra.
+apply SGROUP_comp; [ apply MODULE_unit_l | apply Refl ].
+(* [rocq-dev] rewritten: the old chain relied on [auto with algebra] closing
+   several [min one mX _] steps that it no longer reaches.  Structure: prove
+   [T 0 = 0] as a cut, then the [preserve_mX] goal follows from [H] with
+   [y := 0]. *)
+intros c x.
+cut (T (zero V) =' (zero W) in _).
+intro HT0.
+apply Trans with (T (c mX x +' (zero V))).
+apply Map_compatible_prf; apply Sym; apply MONOID_unit_r.
+apply Trans with (c mX T x +' T (zero V)).
+apply H.
+apply Trans with (c mX T x +' (zero W)).
+apply SGROUP_comp; [ apply Refl | assumption ].
+apply MONOID_unit_r.
+apply Trans with (T ((min one) mX (zero V) +' (zero V))).
+apply Map_compatible_prf; apply Sym;
+ apply Trans with ((zero V) +' (zero V));
+ [ apply SGROUP_comp;
+   [ apply a_scalar_times_zero_gives_zero | apply Refl ]
+ | apply MONOID_unit_r ].
+apply Trans with ((min one) mX T (zero V) +' T (zero V)).
+apply H.
+apply Trans with ((min T (zero V)) +' T (zero V)).
+apply SGROUP_comp;
+ [ apply Trans with (min (one mX T (zero V)));
+   [ apply Mince_minus1 | apply GROUP_comp; apply MODULE_unit_l ]
+ | apply Refl ].
+apply GROUP_inverse_l.
 Qed.
 
 Hint Resolve lin_trafo_equation': algebra.
@@ -99,11 +118,13 @@ simpl in |- *.
 apply Trans with (Build_lin_trafo H (zero V)); auto with algebra.
 apply Trans with (T (sum (mult_by_scalars (hdtl a) (hdtl v)))).
 apply Ap_comp; auto with algebra.
+apply sum_comp; apply toMap; apply mult_by_scalars_comp; auto with algebra.
 apply
  Trans
   with (T (sum (head a mX head v;; mult_by_scalars (Seqtl a) (Seqtl v)))).
 unfold hdtl in |- *.
 apply Ap_comp; auto with algebra.
+apply sum_comp; auto with algebra.
 apply
  Trans
   with (T (head a mX head v +' sum (mult_by_scalars (Seqtl a) (Seqtl v))));
@@ -132,12 +153,12 @@ apply
      sum
        (pointwise (uncurry (MODULE_comp (R:=F) (Mod:=W))) 
           (Seqtl a) (Seqtl (comp_map_map T v)))); auto with algebra.
-apply SGROUP_comp.
+(* [rocq-dev] redundant: apply SGROUP_comp. *)
 apply Trans with (head a mX T (head v)); auto with algebra.
 fold (mult_by_scalars (Seqtl a) (Seqtl (comp_map_map T v))) in |- *.
 apply Trans with (sum (mult_by_scalars (Seqtl a) (comp_map_map T (Seqtl v))));
  auto with algebra.
-apply sum_comp; auto with algebra.
+(* [rocq-dev] redundant: apply sum_comp; auto with algebra. *)
 apply toMap.
 apply mult_by_scalars_comp; auto with algebra.
 intro.

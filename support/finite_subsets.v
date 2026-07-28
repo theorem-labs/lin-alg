@@ -22,6 +22,7 @@ From Algebra Require Export Singleton.
 Require Export cast_between_subsets.
 Require Export empty.
 Require Export Classical_Prop.
+Require Export rocq_compat.
 
 (** - A set is finite if we can list its elements (possibly with duplicates in the list)
 
@@ -159,7 +160,7 @@ assert
  (exists i : fin x,
     x2 ='
     match i with
-    | Build_finiteT n Hn => Build_finiteT (lt_n_S _ _ Hn)
+    | @Build_finiteT _ n Hn => Build_finiteT (lt_n_S _ _ Hn)
     end in fin (S x)).
 clear H6 H1 H4 H3 x1 H2 H x0 H0 C B Hrecx A.
 destruct x2.
@@ -260,7 +261,7 @@ assert
  (exists i : fin x,
     x2 ='
     match i with
-    | Build_finiteT n Hn => Build_finiteT (lt_n_S _ _ Hn)
+    | @Build_finiteT _ n Hn => Build_finiteT (lt_n_S _ _ Hn)
     end in fin (S x)).
 destruct x2.
 destruct index as [| n].

@@ -159,7 +159,7 @@ intros.
 simpl in |- *.
 red in VS7p.
 apply Trans with (mlt a (add x y)); auto with algebra.
-apply Trans with (add (mlt a x) (mlt a y)); auto with algebra.
+(* [rocq-dev] now redundant: the preceding tactic closes all goals *) (* apply Trans with (add (mlt a x) (mlt a y)); auto with algebra. *)
 Defined.
 
 Definition alt_Build_vectorspace :

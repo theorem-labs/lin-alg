@@ -154,6 +154,7 @@ Lemma row_transpose_col :
 intros; simpl in |- *.
 red in |- *; simpl in |- *.
 intros; (apply Sym; auto with algebra).
+apply transpose_defprop.
 Qed.
 
 Lemma row_comp :

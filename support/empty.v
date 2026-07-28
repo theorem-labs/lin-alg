@@ -18,6 +18,7 @@
 Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export seq_set.
+Require Export rocq_compat.
 (** - Lemmas on empty sets and sequences *)
 
 (* The empty sequences: *)
@@ -28,7 +29,7 @@ apply
  (Build_Map
     (Ap:=fun i : fin 0 =>
          match i with
-         | Build_finiteT n Hn => False_rect A (lt_n_O n Hn)
+         | @Build_finiteT _ n Hn => False_rect A (lt_n_O n Hn)
          end)); auto with algebra.
 red in |- *.
 intros.

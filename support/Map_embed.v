@@ -18,6 +18,7 @@
 Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export concat.
+Require Export rocq_compat.
 
 (** - Any element of $A\subset E$ is of course also an element of $E$ itself.
  Map_embed takes setoid functions $X\to A$ to setoid functions $X\to E$ by embedding

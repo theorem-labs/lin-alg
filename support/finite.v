@@ -110,20 +110,9 @@ cut (forall k l : nat, k = l \/ k <> l).
 intro.
 auto.
 clear i' i n.
-double induction k l.
-left; auto.
-intros; right.
-unfold not in |- *.
-intro.
-inversion H0.
-intros; right.
-unfold not in |- *.
-intro.
-inversion H0.
-intros.
-elim (H0 n).
-auto.
-auto.
+(* [double induction] was removed from Rocq; the cut goal is plain decidable
+   equality on [nat], so discharge it with the standard decision procedure. *)
+intros k l; elim (Nat.eq_dec k l); auto.
 Qed.
 
 

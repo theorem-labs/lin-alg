@@ -18,6 +18,7 @@
 Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export seq_equality_facts.
+Require Export rocq_compat.
 
 (** - This is a rather experimental file.
  - Remember how we defined not only a setoid of sequences (seq n A) 

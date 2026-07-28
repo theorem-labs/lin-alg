@@ -18,6 +18,7 @@
 Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export cast_seq_lengths.
+Require Export rocq_compat.
 
 (** - We cannot compare v++w and w++v using =' since they have non-convertible
  lengths (n+k $v.$ k+n) and hence are judged to stem from different setoids. 

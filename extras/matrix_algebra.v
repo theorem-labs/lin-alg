@@ -23,7 +23,7 @@ From Algebra Require Export Algebra.
 
 Require Export vecspace_Mmn.
 From Algebra Require Export Cfield_facts.
-Variable F : cfield.
+#[local] Parameter F : cfield.
 Definition Mmn_alg (n : nat) : algebra F.
 intros.
 apply Build_algebra with (Mmn F n n).
@@ -31,7 +31,7 @@ apply Build_algebra_on.
 simpl in |- *.
 Require Export Matrix_multiplication.
 
-Let mult_arr :
+#[local] Definition mult_arr :
   forall n : nat, Mmn F n n -> sgroup_hom (Mmn F n n) (Mmn F n n).
 intros.
 apply Build_sgroup_hom with (Ap2_Map (matXmat F n n n) X).
@@ -98,7 +98,7 @@ red in Ap2_comp_proof.
 auto with algebra.
 Defined.
 
-Let mult_arr_mon :
+#[local] Definition mult_arr_mon :
   forall n : nat, Mmn F n n -> monoid_hom (Mmn F n n) (Mmn F n n).
 intros.
 apply Build_monoid_hom with (mult_arr n X).
@@ -113,7 +113,7 @@ simpl in |- *.
 auto with algebra.
 Defined.
 
-Let mult_arr_mod :
+#[local] Definition mult_arr_mod :
   forall n : nat, Mmn F n n -> module_hom (Mmn F n n) (Mmn F n n).
 intros.
 apply Build_module_hom with (mult_arr_mon n X).
@@ -157,7 +157,7 @@ Require Export distribution_lemmas.
 apply RING_sum_mult_dist_l.
 Defined.
 
-Let mult_map_mod :
+#[local] Definition mult_map_mod :
   forall n : nat, Map (Mmn F n n) (Hom_module (Mmn F n n) (Mmn F n n)).
 intros.
 apply Build_Map with (mult_arr_mod n).
@@ -177,7 +177,7 @@ red in Ap2_comp_proof.
 apply RING_comp; auto with algebra.
 Defined.
 
-Let mult_sgp_mod :
+#[local] Definition mult_sgp_mod :
   forall n : nat, sgroup_hom (Mmn F n n) (Hom_module (Mmn F n n) (Mmn F n n)).
 intros.
 apply Build_sgroup_hom with (mult_map_mod n).
@@ -221,7 +221,7 @@ apply
     (pointwise (uncurry (RING_comp (R:=F))) (row y i') (col x0 j'))).
 Defined.
 
-Let mult_mon_mod :
+#[local] Definition mult_mon_mod :
   forall n : nat, monoid_hom (Mmn F n n) (Hom_module (Mmn F n n) (Mmn F n n)).
 intros.
 apply Build_monoid_hom with (mult_sgp_mod n).

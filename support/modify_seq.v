@@ -20,6 +20,7 @@
 Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export conshdtl.
+Require Export rocq_compat.
 
 (** %\label{modifyseq}% *)
 Definition modify_seq :

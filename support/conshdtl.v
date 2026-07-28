@@ -19,6 +19,7 @@ Set Implicit Arguments.
 Unset Strict Implicit.
 Require Export finite.
 From Algebra Require Export Parts.
+Require Export rocq_compat.
 
 (** - This file introduces the "cons" operator on sequences (called "conseq" here to
  avoid confusion with the normal notion for Lists). It is denoted as "a;;v" instead
@@ -41,7 +42,7 @@ apply
  (Build_Map
     (Ap:=fun m : fin (S n) =>
          match m return (A:Type) with
-         | Build_finiteT x0 x1 =>
+         | @Build_finiteT _ x0 x1 =>
              match x0 as x2 return (x2 < S n -> (A:Type)) with
              | O => fun _ : 0 < S n => a
              | S m' =>
@@ -180,7 +181,7 @@ apply
  (Build_Map
     (Ap:=fun i' : fin m =>
          match i' with
-         | Build_finiteT i Hi => f (Build_finiteT (lt_n_S _ _ (Hi:i < m)))
+         | @Build_finiteT _ i Hi => f (Build_finiteT (lt_n_S _ _ (Hi:i < m)))
          end)).
 red in |- *.
 intros x y.

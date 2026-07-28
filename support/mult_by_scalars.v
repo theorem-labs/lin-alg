@@ -28,6 +28,7 @@ Unset Strict Implicit.
 Require Export pointwise.
 Require Export modify_seq.
 Require Export vecspaces_verybasic.
+Require Export rocq_compat.
 
 (** %\label{multbyscalars}% *)
 Definition mult_by_scalars (R : ring) (V : module R) 
@@ -103,6 +104,7 @@ apply
 apply Trans with (q mX head k;; Seqtl (mult_by_scalars p k)).
 apply cons_comp; auto with algebra.
 unfold mult_by_scalars in |- *.
+auto with algebra.
 apply
  Trans
   with (q mX k (Build_finiteT in_range_prf);; Seqtl (mult_by_scalars p k));
@@ -169,6 +171,9 @@ apply
     (modify_seq (mult_by_scalars (Seqtl p) (Seqtl k)) 
        (Build_finiteT Hm') (q mX Seqtl k (Build_finiteT Hm')));
  auto with algebra.
+(* [rocq-dev] the goal left here is now a [modify_seq] congruence, not an
+   associativity step; [apply Sym; apply MODULE_assoc] no longer applies. *)
+apply modify_comp; auto with algebra; apply MODULE_comp; auto with algebra.
 Qed.
 
 Hint Resolve mult_by_scalars_modify_seq: algebra.

@@ -26,6 +26,7 @@ Require Export sums.
 Require Export seq_set_seq.
 Require Export distinct.
 Require Export const.
+Require Export rocq_compat.
 
 Section defs.
 Variable F : field.

@@ -20,6 +20,7 @@ Unset Strict Implicit.
 Require Export has_n_elements.
 Require Export bases.
 Require Export lin_dep_facts.
+Require Export rocq_compat.
 
 (** - %\intoc{\bf Theorem 1.10}% in this file, nothing else *)
 Lemma replacement_theorem :
