@@ -16,6 +16,30 @@ remove: ["rm" "-R" "%{lib}%/coq/user-contrib/LinAlg"]
 depends: [
   "ocaml"
   "coq" {= "dev"}
+  # COMMIT-COUPLED, AND THE CONSTRAINT BELOW CANNOT SAY SO.
+  #
+  # This tree requires coq-algebra at e20427a or later ("Ring_cat: demote
+  # ring_monoid from a coercion to a plain field") and does NOT build against
+  # anything earlier.  Measured against the pre-demotion algebra: 9 of 74 .vo,
+  # failing at LinAlg/vecspaces_verybasic.v:88 with "Attempt to save an
+  # incomplete proof" -- the [auto with algebra] weakness that the port
+  # workarounds used to cover before they were removed as dead.
+  #
+  # opam cannot express that.  coq-algebra's version string is a bare "dev", so
+  # every commit of it is the SAME VERSION and any bound -- {>= "dev"}, {= "dev"},
+  # anything -- is satisfied by both the demoted and the pre-demotion tree.  That
+  # is arithmetic on the version string, not a limitation of the solver.  Making
+  # it expressible means re-pinning coq-algebra at a dated dev version (the shape
+  # rocq-iris and rocq-stdpp use: dev.2026-07-27.0.e806045f); the label freezes
+  # when the pin is CREATED and "opam update" never re-derives it, so a bound
+  # written before that re-pin would be silently satisfied by the very commit it
+  # was written to exclude.
+  #
+  # Do not "strengthen" the line below and consider this handled.  Until the
+  # dependency carries an orderable version, the coupling is enforced outside
+  # opam -- currently by asserting at install time that the INSTALLED algebra is
+  # demoted.  A constraint that reads as protection while discriminating nothing
+  # is worse than none, because it stops the next person checking.
   "coq-algebra" {= "dev"}
 ]
 tags: [
