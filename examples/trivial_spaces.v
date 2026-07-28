@@ -17,11 +17,6 @@
 (** %\subsection*{ examples :  trivial\_spaces.v }%*)
 Set Implicit Arguments.
 Unset Strict Implicit.
-(* [rocq-dev] Force the additive [ring >-> monoid_on] coercion path to be
-   registered first; see the long comment in LinAlg/vecspaces_verybasic.v.
-   Without this the multiplicative path wins and [zero F] elaborates to the
-   field's 1. *)
-From Algebra Require Export Abelian_group_facts.
 Require Export bases_finite_dim.
 From Algebra Require Export Singleton.
 Require Export alt_build_vecsp.

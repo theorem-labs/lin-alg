@@ -22,11 +22,6 @@ Unset Strict Implicit.
  now): the ``finite'' stuff of 1.6 isn't needed. Finiteness is usually harder to do in
  type theory than more general number-agnostic stuff---and this file goes to show, I
  guess... *)
-(* [rocq-dev] Force the additive [ring >-> monoid_on] coercion path to be
-   registered first; see the long comment in LinAlg/vecspaces_verybasic.v.
-   Without this the multiplicative path wins and [zero F] elaborates to the
-   field's 1. *)
-From Algebra Require Export Abelian_group_facts.
 Require Export bases.
 Require Export lin_dep_facts.
 Require Export rocq_compat.

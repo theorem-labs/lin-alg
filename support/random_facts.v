@@ -18,11 +18,6 @@
 Set Implicit Arguments.
 Unset Strict Implicit.
 Section MAIN.
-(* [rocq-dev] Force the additive [ring >-> monoid_on] coercion path to be
-   registered first; see the long comment in LinAlg/vecspaces_verybasic.v.
-   Without this the multiplicative path wins and [zero F] elaborates to the
-   field's 1. *)
-From Algebra Require Export Abelian_group_facts.
 Require Export concat_facts.
 Require Export sums2.
 Require Export mult_by_scalars.

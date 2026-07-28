@@ -15,13 +15,19 @@
 
 
 (** * replacement_theorem.v *)
+
+(* [rocq-dev] This file still carries seven [auto with algebra] compensations
+   added by the port, marked [rocq-dev] at lines 155, 382, 393, 404, 426, 618
+   and 704.  A sibling compensation was removed once algebra e20427a made it
+   dead, so the survivors sit next to a deletion and could be mistaken for
+   having been checked and kept.  They were NOT: none of the seven has been
+   measured against e20427a, and they are retained because nobody tested them,
+   not because anyone confirmed they are still needed.  Anyone stripping them
+   should measure the same way the removed one was -- see the commit that
+   deleted it for the recipe. *)
+
 Set Implicit Arguments.
 Unset Strict Implicit.
-(* [rocq-dev] Force the additive [ring >-> monoid_on] coercion path to be
-   registered first; see the long comment in LinAlg/vecspaces_verybasic.v.
-   Without this the multiplicative path wins and [zero F] elaborates to the
-   field's 1. *)
-From Algebra Require Export Abelian_group_facts.
 Require Export has_n_elements.
 Require Export bases.
 Require Export lin_dep_facts.
@@ -218,9 +224,6 @@ intro.
 assert (one =' (zero F) in _).
 apply min_inj.
 apply Trans with (zero F); auto with algebra.
-(* [rocq-dev] [auto with algebra] no longer discharges this [Trans] side goal,
-   which is just [GROUP_unit_inverse]. *)
-apply Sym; apply GROUP_unit_inverse.
 generalize H18.
 elim F.
 intros Fr Fd; elim Fd.
