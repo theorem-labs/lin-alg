@@ -19,6 +19,16 @@ Section MAIN.
 Set Automatic Coercions Import.
 Set Implicit Arguments.
 Unset Strict Implicit.
+(* [rocq-dev] The [ring >-> monoid_on] coercion has two paths, additive
+   ([ring_group; abelian_group_group; group_monoid; monoid_on_def]) and
+   multiplicative ([ring_on_def; ring_monoid]), and Rocq keeps whichever is
+   registered FIRST -- which is decided by [Require] order.  Without this line
+   the multiplicative path wins here and [zero F] elaborates to the field's 1,
+   so [Zero_times_a_vector_gives_zero] states the false [1 mX v =' 0] and no
+   tactic can close it.  The choice is NOT inherited from the required files,
+   so it has to be made again in each file that names [zero] of a ring.
+   Diagnosis and fix are contribs-vernac's, from the [algebra] port. *)
+From Algebra Require Export Abelian_group_facts.
 From Algebra Require Export Field_facts.
 Require Export equal_syntax.
 Require Export more_syntax.

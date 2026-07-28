@@ -22,6 +22,11 @@
    definitions it uses (the [Let]s below, now [#[local] Definition]s),
    which is a nested proof and no longer allowed by default. *)
 Set Nested Proofs Allowed.
+(* [rocq-dev] Force the additive [ring >-> monoid_on] coercion path to be
+   registered first; see the long comment in LinAlg/vecspaces_verybasic.v.
+   Without this the multiplicative path wins and [zero F] elaborates to the
+   field's 1. *)
+From Algebra Require Export Abelian_group_facts.
 Require Export Matrices. 
 From Algebra Require Export Algebra.
 
