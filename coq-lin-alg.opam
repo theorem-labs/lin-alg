@@ -1,4 +1,24 @@
 opam-version: "2.0"
+# DELIBERATE, AND IT IS THE WHOLE REPAIR FOR coq-orb-stab.
+#
+# The archive publishes coq-lin-alg only at 8.5.0 .. 8.9.0 -- there is no
+# coq-lin-alg.dev row anywhere -- so `opam pin add coq-lin-alg <url>` with no
+# explicit version labels the pin with the highest EXISTING version, 8.9.0.
+# coq-orb-stab.opam requires "coq-lin-alg" {= "dev"}, which then selects
+# nothing, and the row is NOT-INSTALLABLE for a reason no bound can see.
+# Declaring the version here makes the label a property of THIS TREE rather
+# than of the pin command, so a future re-pin cannot silently regress it.
+#
+# This is a relabel, not a content change: a pinned package is available only
+# at its pinned version (measured -- `opam show -f available-versions
+# coq-lin-alg` returns exactly one row), so the archive's 8.9.0 recipe was
+# already shadowed and stays shadowed.  Nothing about what gets built or
+# installed differs; the version STRING does.
+#
+# It is also the honest label.  This tree is a dev port: the dependency line
+# below is "coq" {= "dev"} and it does not build against any released Coq, so
+# calling it 8.9.0 misdescribes it.
+version: "dev"
 maintainer: "Hugo.Herbelin@inria.fr"
 homepage: "https://github.com/coq-contribs/lin-alg"
 license: "LGPL 2.1"
